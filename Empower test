@@ -1,0 +1,137 @@
+import Section from '@/components/section'
+
+export default function Page() {
+  return (
+    <main>
+      {/* HERO */}
+      <section className="container py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <p className="small uppercase tracking-wide">Inhouse inbound salg for coaches & konsulenter</p>
+          <h1 className="h1 mt-2">Vi lukker dine leads til betalende kunder</h1>
+          <p className="mt-6 text-sub max-w-xl">
+            Vi svarer DM’s, kvalificerer, booker møder og lukker high-ticket forløb – i dit brand og dine systemer.
+            Fokusér på din coaching. Vi skaber omsætningen.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#book" className="btn btn-primary">Book en strategi-samtale</a>
+            <a href="#how" className="btn btn-ghost">Sådan arbejder vi</a>
+          </div>
+          <ul className="mt-6 small grid sm:grid-cols-3 gap-2">
+            <li>GDPR & DPA-klar</li>
+            <li>White-label muligt</li>
+            <li>KPI-drevet rapportering</li>
+          </ul>
+        </div>
+        <div className="card p-6">
+          <h3 className="font-semibold mb-3">Nøgletal (mål pr. konto)</h3>
+          <div className="grid grid-cols-3 gap-4 text-center">
+            <div className="card p-4">
+              <div className="text-2xl font-bold">≤ 5 min</div>
+              <div className="small">Svar-tid</div>
+            </div>
+            <div className="card p-4">
+              <div className="text-2xl font-bold">60–75%</div>
+              <div className="small">Show-rate</div>
+            </div>
+            <div className="card p-4">
+              <div className="text-2xl font-bold">20–30%</div>
+              <div className="small">Close-rate</div>
+            </div>
+          </div>
+          <p className="small mt-3">*Mål tilpasses niche & prisniveau.</p>
+        </div>
+      </section>
+
+      {/* VALUE PROPS */}
+      <Section id="value" title="Hvorfor vælge EmpowerInhouse?" subtitle="En plug-and-play salgsafdeling, der arbejder i dit brand.">
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="card p-6">
+            <h3 className="font-semibold text-lg">Mere salg</h3>
+            <p className="text-sub mt-2 text-sm">Erfarne closere konverterer dine inbound leads til betalende kunder.</p>
+          </div>
+          <div className="card p-6">
+            <h3 className="font-semibold text-lg">Mere frihed</h3>
+            <p className="text-sub mt-2 text-sm">Du leverer resultaterne – vi håndterer DM, booking og closing.</p>
+          </div>
+          <div className="card p-6">
+            <h3 className="font-semibold text-lg">Målbarhed</h3>
+            <p className="text-sub mt-2 text-sm">Ugentlige KPI-rapporter på svar-tid, show-rate, close-rate og omsætning.</p>
+          </div>
+        </div>
+      </Section>
+
+      {/* PROCESS */}
+      <Section id="how" title="Sådan arbejder vi" subtitle="Simpelt setup – høj effekt.">
+        <ol className="grid md:grid-cols-3 gap-6 list-decimal pl-6">
+          <li className="card p-6">
+            <h4 className="font-semibold mb-1">Onboarding</h4>
+            <p className="text-sub text-sm">Tone-of-voice, adgang via roller (ingen passwords), bookingkalender & scripts.</p>
+          </li>
+          <li className="card p-6">
+            <h4 className="font-semibold mb-1">DM → Booking</h4>
+            <p className="text-sub text-sm">Vi svarer leads, kvalificerer og booker møder – inkl. påmindelser & no-show recovery.</p>
+          </li>
+          <li className="card p-6">
+            <h4 className="font-semibold mb-1">Closing & rapport</h4>
+            <p className="text-sub text-sm">Vi lukker salget og sender ugentlige rapporter + anbefalinger for vækst.</p>
+          </li>
+        </ol>
+      </Section>
+
+      {/* SOCIAL PROOF (kan udbygges senere) */}
+      <Section title="Hvem passer vi til?" subtitle="Online coaches, konsulenter og bureaupartnere med stabil leadflow.">
+        <div className="card p-6">
+          <p className="text-sm text-sub">
+            Vi samarbejder med udvalgte partnere for at sikre kvalitet. Har du et valideret tilbud og minimum 
+            10–20 relevante leads pr. uge, er der stærk sandsynlighed for fit.
+          </p>
+        </div>
+      </Section>
+
+      {/* CTA: BOOKING */}
+      <Section id="book" title="Book en 20 min. strategi-samtale" subtitle="Kort om målgruppe, tilbud og pris – så vurderer vi fit og foreslår pilot eller retainer.">
+        <div className="grid md:grid-cols-2 gap-6 items-start">
+          {/* INFO-KORT */}
+          <div className="card p-6 text-sm text-sub">
+            <p><strong>Email:</strong> kontakt@empowerinhouse.com</p>
+            <p className="mt-2"><strong>Telefon:</strong> +45 12 34 56 78</p>
+            <p className="mt-4">Foretrækker du at skrive? Brug formularen eller book direkte i kalenderen.</p>
+          </div>
+
+          {/* CALENDLY (skift linket til din egen senere) */}
+          <div className="card p-0 overflow-hidden">
+            <iframe
+              title="Booking"
+              src="https://calendly.com/"
+              className="w-full h-[600px]"
+            />
+          </div>
+        </div>
+      </Section>
+
+      {/* CONTACT FORM (simpel mailto som fallback – kan erstattes med din Formspree/Node API) */}
+      <Section id="contact" title="Eller skriv til os">
+        <form
+          className="card p-6 grid gap-4"
+          action="mailto:kontakt@empowerinhouse.com"
+          method="post"
+          encType="text/plain"
+        >
+          <div>
+            <label className="small">Navn</label>
+            <input className="w-full rounded-xl bg-black/40 border border-border px-3 py-2" name="navn" required />
+          </div>
+          <div>
+            <label className="small">Email</label>
+            <input type="email" className="w-full rounded-xl bg-black/40 border border-border px-3 py-2" name="email" required />
+          </div>
+          <div>
+            <label className="small">Besked</label>
+            <textarea rows={4} className="w-full rounded-xl bg-black/40 border border-border px-3 py-2" name="besked" />
+          </div>
+          <button className="btn btn-primary w-fit">Send</button>
+        </form>
+      </Section>
+    </main>
+  )
+}
